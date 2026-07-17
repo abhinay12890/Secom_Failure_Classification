@@ -5,3 +5,5 @@ uvicorn
 numpy
 pandas
 pydantic
+pytest
+httpx
