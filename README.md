@@ -177,7 +177,6 @@ Features:
 
 ## Dockerization through GitHub Actions (CI/CD)
 * Created workflow to automatically build the docker image of the fastapi application.
-* 
 * Pushed image to [Docker Repository](https://hub.docker.com/repository/docker/abhinay1289/secom-app) for serving the model
 
 ## Cloud Deployment
