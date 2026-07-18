@@ -1,4 +1,5 @@
 # Secom Failure Classification (End-to-End ML + MLOps)
+![Fastapi](fast-api-ui.png)
 ## Overview
 This project focuses on building a robust machine learning pipeline to detect manufacturing failures using the SECOM dataset (high-dimensional, highly imbalanced data).
 
