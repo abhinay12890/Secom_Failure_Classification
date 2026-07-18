@@ -216,10 +216,9 @@ pytest -v
 ```
 
 ## CI Pipeline
-
+![cicd](cicd.png)
 Every push triggers GitHub Actions to
 
 - Install dependencies
 - Execute pytest
 - Build Docker image
-![cicd](cicd.png)
