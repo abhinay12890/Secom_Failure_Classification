@@ -1,5 +1,4 @@
 {
-    "model": "RandomForestClassifier",
     "features": [
         "0",
         "2",
@@ -171,5 +170,5 @@
         "571",
         "573"
     ],
-    "threshold": 0.266696792875847
+    "tuned_threshold": 0.033773209877015854
 }

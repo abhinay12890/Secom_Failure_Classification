@@ -2,3 +2,4 @@ __pycache__
 mlruns
 .git
 *.ipynb
+catboost_info/

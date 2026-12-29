@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import joblib
+from catboost import CatBoostClassifier
 from fastapi.testclient import TestClient
 
 from main import app, config, model, required_cols
@@ -17,9 +18,10 @@ def test_root_endpoint():
 
 
 def test_model_matches_config():
+    assert isinstance(model, CatBoostClassifier)
     assert required_cols == list(config["features"])
     assert len(required_cols) == 169
-    assert model.n_features_in_ == 169
+    assert list(model.feature_names_) == required_cols
 
 
 def test_predict_missing_columns():
@@ -34,7 +36,7 @@ def test_predict_missing_columns():
 
 
 def test_predict_valid_input():
-    samp = {feature: 0.0 for feature in model.feature_names_in_}
+    samp = {feature: 0.0 for feature in required_cols}
     response = client.post("/predict", json={"inp": samp})
 
     assert response.status_code == 200
@@ -47,11 +49,11 @@ def test_predict_valid_input():
     assert 0 <= body["prob_pass"] <= 1
     assert 0 <= body["prob_fail"] <= 1
     assert abs(body["prob_pass"] + body["prob_fail"] - 1) < 1e-6
-    assert body["threshold"] == config["threshold"]
+    assert body["threshold"] == config["tuned_threshold"]
 
 
 def test_predict_accepts_nulls():
-    samp = {feature: None for feature in model.feature_names_in_}
+    samp = {feature: None for feature in required_cols}
     response = client.post("/predict", json={"inp": samp})
 
     assert response.status_code == 200
@@ -59,7 +61,7 @@ def test_predict_accepts_nulls():
 
 
 def test_predict_ignores_extra_columns():
-    samp = {feature: 0.0 for feature in model.feature_names_in_}
+    samp = {feature: 0.0 for feature in required_cols}
     samp["unexpected_feature"] = 999.0
     response = client.post("/predict", json={"inp": samp})
 

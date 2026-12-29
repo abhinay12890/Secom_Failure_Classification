@@ -7,15 +7,16 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
 
-with open("random_config.json", "r") as f:
+with open("cat_config.json", "r") as f:
     config = json.load(f)
 
-threshold = float(config["threshold"])
-model = joblib.load("best_randomforest.pkl")
-required_cols = list(model.feature_names_in_)
+threshold = float(config["tuned_threshold"])
+model = joblib.load("best_cat_model.pkl")
+required_cols = list(config["features"])
+model_features = list(model.feature_names_)
 
-if required_cols != list(config["features"]):
-    raise ValueError("random_config.json features do not match best_randomforest.pkl")
+if model_features != required_cols:
+    raise ValueError("cat_config.json features do not match best_cat_model.pkl")
 
 app = FastAPI()
 
@@ -36,7 +37,7 @@ def predict(data: InputData):
         raise HTTPException(status_code=400, detail={"missing_columns": missing})
 
     # Keep only model features, in the order the model was fitted with.
-    # JSON null is converted back to NaN; the Random Forest handles missing values natively.
+    # JSON null is converted back to NaN; CatBoost handles missing values natively.
     row = {
         col: float("nan") if data.inp[col] is None else data.inp[col]
         for col in required_cols

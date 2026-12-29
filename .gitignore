@@ -4,3 +4,4 @@ mlruns/
 .ipynb_checkpoints/
 .env
 .csv
+catboost_info/
