@@ -123,7 +123,7 @@ All cross-validation uses 5-fold `StratifiedKFold(shuffle=True, random_state=32)
    * The tuned forest improved PR-AUC slightly but lost substantial failure recall (0.143 vs 0.333) and Fail F1 (0.176 vs 0.222) compared with the original forest, so it was **not exported**.
 
 4. **Final model and threshold selection**
-   * The **original Random Forest** was selected because its test Fail F1 and failure recall are the strongest among the top candidates in the F1 notebook.
+   * The **original Random Forest** was selected because its test Fail F1 is strongest among the top candidates in the F1 notebook for balanced performance.
    * Threshold selected from **out-of-fold training probabilities only** by maximizing Fail F1: **0.266696792875847**.
    * OOF at that threshold: Fail precision `0.228`, Fail recall `0.339`, Fail F1 `0.273`.
    * OOF PR-AUC: `0.1825`; OOF ROC-AUC: `0.7749`.
