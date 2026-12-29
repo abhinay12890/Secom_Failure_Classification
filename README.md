@@ -295,6 +295,8 @@ Saved in `random_config.json`:
 
 ## API Deployment
 
+![fast-api](fast-api-ui.png)
+
 Built with **FastAPI**. `main.py` loads `best_randomforest.pkl` and `random_config.json` at startup.
 
 Features:
