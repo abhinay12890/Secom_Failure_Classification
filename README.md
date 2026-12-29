@@ -323,8 +323,7 @@ Request schema:
 * `requirements.txt` is pinned to the tested API versions, including `scikit-learn==1.8.0` to match the saved Random Forest.
 
 ## Cloud Deployment
-
-No cloud deployment is included in the current repository. The documented deployment target is the Docker image that CI builds and pushes: there are no AWS/EC2 manifests, MLflow server, credentials, or live endpoint checked in. The commands below run that image locally.
+Previously hosted the Docker image that CI builds and pushes in AWS EC2 instance. The commands below run that image locally.
 
 ## Try it out
 
