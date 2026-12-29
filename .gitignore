@@ -3,3 +3,4 @@ mlruns/
 *.pyc
 .ipynb_checkpoints/
 .env
+.csv
